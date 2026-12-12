@@ -22,6 +22,7 @@ Hooks.on('getSceneControlButtons',controls);
 async function bootGM(){if(!activeGM())return;await queue(async()=>{await ensure();await publish();});for(const m of all(game.messages).filter(m=>m.getFlag(ID,'status')==='pending'))await processMessage(m);}
 Hooks.once('ready',async()=>{
  if(game.system.id!=='sangue-escuro')return;
+ Hooks.on('sangueEscuroProgresso.origensAlteradas',schedulePublish);
  Hooks.on('sangueEscuroProgresso.refresh',()=>{refreshHUD();renderOverlay();});
  for(const h of ['updateActor','createActor','deleteActor','updateItem','createItem','deleteItem','updateWorldTime'])Hooks.on(h,schedulePublish);
  Hooks.on('updateSetting',s=>{if(s.key==='sangue-escuro-logistica.dados')schedulePublish();});

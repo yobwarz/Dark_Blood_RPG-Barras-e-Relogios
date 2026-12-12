@@ -1,7 +1,12 @@
 import {ID,RESOURCES,clamp,copy} from './model.mjs';
 const get=(o,k)=>k.split('.').reduce((a,k)=>a?.[k],o);
 export const all=c=>c?.contents??Array.from(c?.values?.()??c??[]);
-export function threats(){if(!game.user.isGM||!game.modules.get('sangue-escuro-logistica')?.active)return [];return game.settings.get('sangue-escuro-logistica','dados')?.campanhaDRS?.relogios??[];}
+export function threats(){
+ if(!game.user.isGM)return [];
+ const origens=game.modules.get('sangue-escuro-logistica')?.active?copy(game.settings.get('sangue-escuro-logistica','dados')?.campanhaDRS?.relogios??[]):[];
+ const contexto={origens};Hooks.callAll('sangueEscuroProgresso.origensAmeaca',contexto);
+ const vistos=new Set();return contexto.origens.filter(r=>{if(!r||typeof r.id!=='string'||!r.id||vistos.has(r.id)||typeof r.nome!=='string'||!Number.isFinite(r.progresso)||!Number.isFinite(r.max)||r.max<=0)return false;vistos.add(r.id);return true;}).map(copy);
+}
 export function resolve(b){const v=copy(b),s=b.source;let value=b.value,max=b.max;v.sourceLabel='Manual';
  if(s.kind==='actor'){
   const a=game.actors.get(s.actorId);if(!a||!Object.hasOwn(RESOURCES,s.resource))return {...v,invalid:'Personagem ou recurso indisponível'};

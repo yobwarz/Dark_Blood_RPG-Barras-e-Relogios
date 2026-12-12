@@ -2,7 +2,7 @@
   "id": "sangue-escuro-progresso",
   "title": "Sangue Escuro: Barras e Relógios",
   "description": "Seis tipos de indicadores visuais, painel do Mestre, compartilhamento e ligações opcionais com recursos e tempo do mundo.",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "authors": [
     {
       "name": "Yob Warz",
@@ -38,8 +38,11 @@
       "tipo": "auxiliar"
     }
   },
-  "license": "LICENSE",
+  "license": "https://github.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios/blob/main/LICENSE.md",
+  "readme": "https://github.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios/blob/main/README.md",
+  "bugs": "https://github.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios/issues",
+  "changelog": "https://github.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios/releases",
   "url": "https://github.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios",
   "manifest": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios/main/module.json",
-  "download": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios/v0.1.1/dist/sangue-escuro-progresso.zip"
+  "download": "https://raw.githubusercontent.com/yobwarz/Dark_Blood_RPG-Barras-e-Relogios/v0.1.4/dist/sangue-escuro-progresso.zip"
 }

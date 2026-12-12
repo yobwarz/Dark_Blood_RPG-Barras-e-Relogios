@@ -1,3 +1,4 @@
+import {journalData,readJournal,writeJournal} from './journal-storage.mjs';
 import {ID,copy,esc,normalise,project,changeValue,text,number} from './model.mjs';
 import {resolve,all} from './sources.mjs';
 export const activeGM=()=>game.user.isGM&&game.users.activeGM?.id===game.user.id;
@@ -8,9 +9,9 @@ const uid=()=>foundry.utils.randomID();
 function document(){return game.journal.get(game.settings.get(ID,'database'));}
 function page(doc=document()){return doc?.pages?.find(p=>p.name==='Dados reservados');}
 const decode=s=>s.replace(/^\s*<pre[^>]*>/,'').replace(/<\/pre>\s*$/,'').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&');
-export function read(){if(!game.user.isGM)return empty();const p=page();if(!p)return empty();const s=JSON.parse(decode(p.text.content));if(s.schema!==1||!Array.isArray(s.bars))throw Error('Formato dos dados de progresso não reconhecido.');return s;}
-export async function ensure(){if(!activeGM())throw Error('O Mestre ativo precisa estar conectado.');let doc=document();if(!doc){doc=all(game.journal).find(d=>d.getFlag(ID,'database'));if(!doc)doc=await JournalEntry.create({name:'Barras e Relógios — Dados do Mestre',ownership:{default:0},flags:{[ID]:{database:true}},pages:[{name:'Dados reservados',type:'text',ownership:{default:0},text:{format:1,content:'<pre>'+esc(JSON.stringify(empty()))+'</pre>'}}]});await game.settings.set(ID,'database',doc.id);}if(!page(doc))throw Error('A página de dados foi removida. Restaure-a pelo backup; nenhum dado será sobrescrito.');return doc;}
-async function save(s){await ensure();await page().update({'text.content':'<pre>'+esc(JSON.stringify(s))+'</pre>'});await publish();}
+export function read(){if(!game.user.isGM)return empty();const p=page();if(!p)return empty();const s=readJournal(p);if(s.schema!==1||!Array.isArray(s.bars))throw Error('Formato dos dados de progresso não reconhecido.');return s;}
+export async function ensure(){if(!activeGM())throw Error('O Mestre ativo precisa estar conectado.');let doc=document();if(!doc){doc=all(game.journal).find(d=>d.getFlag(ID,'database'));if(!doc)doc=await JournalEntry.create({name:'Barras e Relógios — Dados do Mestre',ownership:{default:0},flags:{[ID]:{database:true}},pages:[{name:'Dados reservados',type:'text',ownership:{default:0},...journalData(empty())}]});await game.settings.set(ID,'database',doc.id);}if(!page(doc))throw Error('A página de dados foi removida. Restaure-a pelo backup; nenhum dado será sobrescrito.');return doc;}
+async function save(s){await ensure();await writeJournal(page(),s);await publish();}
 export async function publish(){if(!activeGM())return;const bars=game.settings.get(ID,'mostrarJogadores')?read().bars.map(resolve).map(project).filter(Boolean):[];const data={schema:1,bars};if(JSON.stringify(game.settings.get(ID,'public'))!==JSON.stringify(data))await game.settings.set(ID,'public',data);Hooks.callAll('sangueEscuroProgresso.refresh');}
 export function views(){return game.user.isGM?read().bars.map(resolve):copy(game.settings.get(ID,'public')?.bars??[]);}
 function find(s,id){const b=s.bars.find(b=>b.id===id);if(!b)throw Error('Barra não encontrada.');return b;}

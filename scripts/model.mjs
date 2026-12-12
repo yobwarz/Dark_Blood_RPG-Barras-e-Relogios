@@ -1,6 +1,6 @@
 export const ID='sangue-escuro-progresso';
 export const TYPES={continuous:'Contínua',milestones:'Marcos',segments:'Segmentada',pips:'Ícones sequenciais',tug:'Cabo de guerra',radial:'Relógio radial'};
-export const SOURCES={manual:'Manual',actor:'Recurso da ficha · leitura',item:'Arma: PD ou munição · leitura',world:'Relógio do mundo',threat:'Relógio de ameaça da Logística · leitura'};
+export const SOURCES={manual:'Manual',actor:'Recurso da ficha · leitura',item:'Arma: PD ou munição · leitura',world:'Relógio do mundo',threat:'Ameaça de módulo · leitura'};
 export const RESOURCES={pv:'Pontos de Vida',ps:'Sanidade',estresse:'Estresse',fome:'Fome',exposicao:'Exposição',exaustao:'Exaustão',sorte:'Sorte','turno.acoes':'Ações','turno.reacao':'Reação','pe.disponivel':'PE disponíveis'};
 export const ICONS={'fa-solid fa-skull':'Caveira','fa-solid fa-hourglass-half':'Ampulheta','fa-solid fa-key':'Chave','fa-solid fa-shield-halved':'Escudo','fa-solid fa-person-running':'Perseguição','fa-solid fa-heart':'Vida','fa-solid fa-brain':'Sanidade','fa-solid fa-bolt':'Energia','fa-solid fa-droplet':'Gota','fa-solid fa-coins':'Fichas','fa-solid fa-flag':'Objetivo','fa-solid fa-gear':'Oficina'};
 export const copy=x=>structuredClone(x);
